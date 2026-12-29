@@ -22,8 +22,6 @@ namespace RazerBatteryTray
         public const string ConfigRegistryKey = @"Software\FerrisPulse";
         public const string LegacyConfigKey = @"Software\RazerBatteryTray";
         public const string DesktopShortcutInitialized = "DesktopShortcutInitialized";
-        public const string AutoCheckUpdate = "AutoCheckUpdate";
-        public const string LastUpdateCheckTime = "LastUpdateCheckTime";
         public const string MultiTrayEnabledKey = "MultiTrayEnabled";
         public const string MultiTrayMaxCountKey = "MultiTrayMaxCount";
         public const string LowBatteryNotifyEnabledKey = "LowBatteryNotifyEnabled";
@@ -120,12 +118,6 @@ namespace RazerBatteryTray
             }
             catch { }
         }
-
-        public static bool GetAutoCheckUpdate()
-        {
-            return GetBool(AutoCheckUpdate, true);
-        }
-
         public static void SetAutoCheckUpdate(bool enabled)
         {
             SetBool(AutoCheckUpdate, enabled);
