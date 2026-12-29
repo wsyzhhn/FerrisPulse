@@ -273,10 +273,6 @@ namespace RazerBatteryTray
 
         private ToolStripMenuItem createDesktopLnkItem;
 
-        private ToolStripMenuItem aboutMenuItem;
-
-        private ToolStripMenuItem checkUpdateMenuItem;
-
         private ToolStripMenuItem exitItem;
 
         private ToolStripItem lastClickedTrayItem = null;
@@ -304,11 +300,6 @@ namespace RazerBatteryTray
                 item == addDevMenuItem ||
 
                 item == createDesktopLnkItem ||
-
-                item == aboutMenuItem ||
-
-                item == checkUpdateMenuItem ||
-
                 item == exitItem)
 
             {
@@ -909,8 +900,6 @@ namespace RazerBatteryTray
 
         private ModernButton btnTopAddDevice;
 
-        private ModernButton btnTopAbout;
-
         private HeadsetStatusTile tileHeadsetAudio;
 
         private ToolTip toolTipTop;
@@ -1110,9 +1099,6 @@ namespace RazerBatteryTray
                 StartDpiMonitor();
 
                 StartGameMonitor();
-
-                StartPeriodicUpdateCheck();
-
                 StartWakeupEventListener();
 
                 // 挂载操作系统会话注销、关机与电源睡眠/唤醒守护
@@ -1362,8 +1348,6 @@ namespace RazerBatteryTray
                 RestoreWindowPosition();
 
                 // [U2] 新版本已成功走到主循环：确认更新健康（清 pending 标记并删除 .old 退路）
-                UpdateManager.ConfirmUpdateHealthy();
-
             }
 
             finally
