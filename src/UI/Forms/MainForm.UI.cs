@@ -22,6 +22,9 @@ namespace RazerBatteryTray
     {
         private void InitializeFormUI()
         {
+            // About 按钮移除后，ToolTip 初始化也被误删；主界面多个控件仍依赖它。
+            toolTipTop = new ToolTip();
+
             this.Text = "FerrisPulse · 灵脉";
             this.FormBorderStyle = FormBorderStyle.Sizable;
             this.MaximizeBox = false;
