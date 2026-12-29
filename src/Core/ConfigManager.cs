@@ -118,11 +118,6 @@ namespace RazerBatteryTray
             }
             catch { }
         }
-        public static void SetLastUpdateCheckTime(string timeStr)
-        {
-            SetString(LastUpdateCheckTime, timeStr);
-        }
-
         public static bool GetMultiTrayEnabled()
         {
             return GetBool(MultiTrayEnabledKey, false);
