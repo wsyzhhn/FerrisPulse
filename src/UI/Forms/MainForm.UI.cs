@@ -106,28 +106,6 @@ namespace RazerBatteryTray
             };
             this.Controls.Add(btnTopAddDevice);
 
-            btnTopAbout = new ModernButton();
-            btnTopAbout.IsInfoButton = true;
-            btnTopAbout.Text = "ⓘ";
-            btnTopAbout.CornerRadius = (int)(8 * dpiScale);
-            btnTopAbout.NormalColor = Color.FromArgb(25, 27, 34);
-            btnTopAbout.HoverColor = Color.FromArgb(36, 40, 52);
-            btnTopAbout.PressedColor = Color.FromArgb(20, 22, 28);
-            btnTopAbout.BorderColor = Color.FromArgb(45, 50, 65);
-            btnTopAbout.ForeColor = Color.White;
-            btnTopAbout.Location = new Point(padX + selectorW + topGap + (btnSize + topGap) * 2, (int)(12 * dpiScale));
-            btnTopAbout.Size = new Size(btnSize, barH);
-            btnTopAbout.Click += (s, e) => {
-                if (switcherFlyout != null && !switcherFlyout.IsDisposed && switcherFlyout.Visible) switcherFlyout.Close();
-                OpenAboutForm();
-            };
-            this.Controls.Add(btnTopAbout);
-
-            toolTipTop = new ToolTip();
-            toolTipTop.SetToolTip(btnTopPriority, "设备优先级管理 (拖拽排序)");
-            toolTipTop.SetToolTip(btnTopAddDevice, "外设接入与自定义配置向导 (主流品牌插上即可自动识别，无需手动添加)");
-            toolTipTop.SetToolTip(btnTopAbout, "关于 FerrisPulse & 赞赏支持");
-
             // ================= CARD 1: BATTERY & DEVICE STATUS =================
             int card1Y = (int)(12 * dpiScale) + barH + (int)(10 * dpiScale);
             int card1H = (int)(176 * dpiScale);
@@ -2577,79 +2555,6 @@ namespace RazerBatteryTray
             }
         }
 
-        private void OpenAboutForm()
-        {
-            float rec = GetRecommendedDefaultScale();
-            float userZoomRatio = (rec > 0.01f) ? (this.dpiScale / rec) : 1.0f;
-            using (AboutForm form = new AboutForm(userZoomRatio))
-            {
-                form.ChildDialogScale = this.dpiScale;
-                form.ShowDialog(this);
-            }
-        }
-
-        private void TriggerManualUpdateCheck()
-        {
-            UpdateManager.CheckUpdateAsync(delegate(bool success, UpdateInfo info, string error)
-            {
-                if (this.IsDisposed) return;
-                this.BeginInvoke((MethodInvoker)delegate
-                {
-                    if (!success)
-                    {
-                        if (trayIcon != null)
-                        {
-                            try { trayIcon.ShowBalloonTip(3000, "检查更新失败", "无法连接到更新服务器，请检查网络设置。", ToolTipIcon.Warning); } catch { }
-                        }
-                        return;
-                    }
-
-                    string curVer = UpdateManager.CurrentVersion;
-                    if (info != null && UpdateManager.IsNewerVersion(info.LatestVersion, curVer))
-                    {
-                        UpdateNoticeForm.ShowUpdateDialog(this, info, curVer, this.dpiScale);
-                    }
-                    else
-                    {
-                        if (trayIcon != null)
-                        {
-                            try { trayIcon.ShowBalloonTip(3000, "已是最新版本", "当前 FerrisPulse 已是最新版本 (" + curVer + ")！", ToolTipIcon.Info); } catch { }
-                        }
-                    }
-                });
-            });
-        }
-
-        private void StartPeriodicUpdateCheck()
-        {
-            if (!ConfigManager.GetAutoCheckUpdate()) return;
-
-            // 开机延迟 10 秒低优先级静默探测，若有更新直接弹出 UpdateNoticeForm 提示用户
-            System.Windows.Forms.Timer startupCheckTimer = new System.Windows.Forms.Timer();
-            startupCheckTimer.Interval = 10000;
-            startupCheckTimer.Tick += delegate(object s, EventArgs e)
-            {
-                startupCheckTimer.Stop();
-                startupCheckTimer.Dispose();
-
-                if (!ConfigManager.GetAutoCheckUpdate()) return;
-
-                UpdateManager.CheckUpdateAsync(delegate(bool success, UpdateInfo info, string error)
-                {
-                    if (this.IsDisposed) return;
-                    string curVer = UpdateManager.CurrentVersion;
-                    if (success && info != null && UpdateManager.IsNewerVersion(info.LatestVersion, curVer))
-                    {
-                        this.BeginInvoke((MethodInvoker)delegate
-                        {
-                            UpdateNoticeForm.ShowUpdateDialog(this, info, curVer, this.dpiScale);
-                        });
-                    }
-                });
-            };
-            startupCheckTimer.Start();
-        }
-
         public List<MouseBatteryInfo> GetDeviceSwitcherDevices()
         {
             var known = DeviceManager.GetAllKnownDevicesForPriority(activeDevices);
@@ -2794,13 +2699,6 @@ namespace RazerBatteryTray
                     btnTopAddDevice.Location = new Point(padX + selectorW + topGap + btnSize + topGap, (int)(12 * dpiScale));
                     btnTopAddDevice.Size = new Size(btnSize, barH);
                 }
-                if (btnTopAbout != null)
-                {
-                    btnTopAbout.CornerRadius = (int)(8 * dpiScale);
-                    btnTopAbout.Location = new Point(padX + selectorW + topGap + (btnSize + topGap) * 2, (int)(12 * dpiScale));
-                    btnTopAbout.Size = new Size(btnSize, barH);
-                }
-
                 // Card 1
                 int card1Y = (int)(12 * dpiScale) + barH + (int)(10 * dpiScale);
                 int card1H = (int)(176 * dpiScale);
