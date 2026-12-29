@@ -118,11 +118,6 @@ namespace RazerBatteryTray
             }
             catch { }
         }
-        public static void SetAutoCheckUpdate(bool enabled)
-        {
-            SetBool(AutoCheckUpdate, enabled);
-        }
-
         public static string GetLastUpdateCheckTime()
         {
             return GetString(LastUpdateCheckTime, string.Empty);
