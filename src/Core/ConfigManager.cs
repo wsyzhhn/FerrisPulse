@@ -118,11 +118,6 @@ namespace RazerBatteryTray
             }
             catch { }
         }
-        public static string GetLastUpdateCheckTime()
-        {
-            return GetString(LastUpdateCheckTime, string.Empty);
-        }
-
         public static void SetLastUpdateCheckTime(string timeStr)
         {
             SetString(LastUpdateCheckTime, timeStr);
